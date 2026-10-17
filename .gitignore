@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# local backup of the original, unoptimised images (not deployed)
+/Manshionwellness_original-images/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

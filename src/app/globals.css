@@ -1,26 +1,161 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Mansion Wellness: quiet luxury.
+  Warm ivory and sand surfaces, deep night for dark bands, one accent (champagne gold).
+  Type: Montserrat throughout, the lettering of the logo. No italics.
+*/
+@theme {
+  --color-ivory: #faf7f1;       /* page background */
+  --color-sand: #f2ebdf;        /* alternate light band */
+  --color-sand-2: #e7dccb;      /* hairlines and deeper sand */
+  --color-cream: #f1e8da;       /* footer wave */
+  --color-night: #101414;       /* footer, dark bands */
+  --color-night-2: #1a201f;     /* raised surfaces on night */
+  --color-ink: #1d2321;         /* headings on light */
+  --color-body: #4b504c;        /* body copy on light */
+  --color-muted: #5d615c;       /* secondary copy on light: 5.3:1 on sand, 5.9:1 on ivory (AA) */
+  --color-champagne: #e4c38b;   /* accent on dark, primary buttons */
+  --color-champagne-deep: #d6b072;
+  --color-bronze: #7a5c30;      /* accent text on light (AA) */
+
+  --font-sans: var(--font-montserrat), "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Desktop screens that are short (laptops): used to keep the footer within one screen */
+@custom-variant short {
+  @media (min-width: 64rem) and (max-height: 50rem) {
+    @slot;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-ivory);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    color: inherit;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-champagne-deep);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-champagne);
+    color: var(--color-night);
+  }
+}
+
+/* Wide dome top for photos that fill a half-width column */
+@utility arch-wide {
+  border-radius: 50% 50% 0.25rem 0.25rem / 9rem 9rem 0.25rem 0.25rem;
+}
+
+@layer components {
+  .section {
+    padding-block: 2.75rem;
+  }
+  @media (min-width: 768px) {
+    .section {
+      padding-block: 3.5rem;
+    }
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 96rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .nav-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  /* Arched image frame: the shape of a Balinese temple gate */
+  .arch {
+    border-radius: 999px 999px 0.25rem 0.25rem;
+  }
+
+  /* Fine grain to take the digital flatness off light surfaces */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 0 0.26 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Scroll-driven reveal, CSS only. Browsers without view timelines show content as-is. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
